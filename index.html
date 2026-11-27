@@ -1,0 +1,2930 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Motion Sensors & Directions | Alphagen Learning</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+:root{
+  --purple:#5e48c4;
+  --dark:#4936a9;
+  --mid:#8071d5;
+  --pale:#eae7fe;
+  --ghost:#f5f4ff;
+  --yellow:#ffd071;
+  --coral:#ed5661;
+  --ink:#202034;
+  --green:#249b71;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--ghost);
+  color:var(--ink);
+  font-family:Poppins,sans-serif;
+  display:flex;
+  flex-direction:column;
+}
+
+header{
+  margin:12px 14px 0;
+  background:var(--purple);
+  color:white;
+  border-radius:16px;
+  padding:13px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo{
+  background:var(--yellow);
+  color:#222;
+  padding:9px 13px;
+  border-radius:10px;
+  font-size:11px;
+  font-weight:800;
+}
+
+header strong{font-size:16px}
+
+main{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+.slide{
+  display:none;
+  width:min(1060px,100%);
+  animation:appear .25s ease;
+}
+
+.slide.active{display:block}
+
+@keyframes appear{
+  from{opacity:.4;transform:translateY(8px)}
+  to{opacity:1;transform:none}
+}
+
+.tag{
+  text-align:center;
+  color:var(--purple);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+}
+
+h1,h2{
+  text-align:center;
+  line-height:1.3;
+  font-weight:800;
+  margin:8px 0 20px;
+}
+
+h1{font-size:clamp(30px,5vw,48px)}
+h2{font-size:clamp(23px,3vw,32px)}
+
+h3{
+  font-size:15px;
+  color:var(--purple);
+  margin:0 0 13px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.panel{
+  background:white;
+  border:2px solid var(--pale);
+  border-radius:20px;
+  padding:22px;
+  min-width:0;
+  box-shadow:0 5px 20px #34226b0b;
+}
+
+.center{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+}
+
+.btn{
+  border:0;
+  background:var(--purple);
+  color:white;
+  border-radius:11px;
+  padding:11px 17px;
+  font:700 13px Poppins;
+  cursor:pointer;
+}
+
+.btn:hover{background:var(--dark)}
+
+.btn.yellow{
+  background:var(--yellow);
+  color:#222;
+}
+
+.btn:disabled{
+  opacity:.4;
+  cursor:default;
+}
+
+.actions{
+  display:flex;
+  gap:9px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.note{
+  font-size:12px;
+  color:#6a647e;
+  font-weight:600;
+  text-align:center;
+  margin:5px 0;
+}
+
+.status{
+  color:var(--purple);
+  font-size:17px;
+  font-weight:800;
+  text-align:center;
+  min-height:28px;
+}
+
+.discussion{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  background:var(--ghost);
+  border:1px solid var(--pale);
+  border-radius:13px;
+  padding:13px;
+  margin:10px 0;
+  font-size:13px;
+  font-weight:600;
+}
+
+.number{
+  flex:none;
+  width:27px;
+  height:27px;
+  display:grid;
+  place-items:center;
+  background:var(--purple);
+  color:white;
+  border-radius:9px;
+  font-weight:800;
+}
+
+.brain{
+  padding:13px;
+  background:var(--ghost);
+  border:1px solid var(--pale);
+  border-radius:13px;
+  margin:12px 0;
+}
+
+.brain p{
+  font-size:13px;
+  font-weight:800;
+  margin:0 0 12px;
+}
+
+.options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.option{
+  min-height:59px;
+  background:white;
+  border:2px solid #e0dbf0;
+  border-radius:12px;
+  padding:9px;
+  font:700 12px Poppins;
+  cursor:pointer;
+  color:var(--ink);
+}
+
+.option:hover:not(:disabled){
+  border-color:var(--purple);
+}
+
+.option.correct{
+  border-color:var(--green);
+  background:#eaf9f1;
+}
+
+.option.wrong{
+  border-color:var(--coral);
+  background:#fff0f1;
+}
+
+.option:disabled{cursor:default}
+
+.feedback{
+  text-align:center;
+  min-height:20px;
+  margin-top:8px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.done{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  margin:16px auto 0;
+  padding:11px 17px;
+  background:white;
+  border:2px solid var(--pale);
+  border-radius:12px;
+  width:max-content;
+  max-width:100%;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.done input{
+  width:19px;
+  height:19px;
+  accent-color:var(--purple);
+}
+
+/* PROJECT VIDEO BUTTONS */
+
+.video-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:#fff0f1;
+  color:#d93645;
+  border:1px solid #f4c5ca;
+  border-radius:10px;
+  padding:10px 15px;
+  font:700 12px Poppins,sans-serif;
+  text-decoration:none;
+  cursor:pointer;
+  transition:.2s ease;
+}
+
+.video-btn:hover{
+  background:var(--coral);
+  color:white;
+}
+
+.play-icon{
+  width:24px;
+  height:17px;
+  border-radius:5px;
+  background:#e53935;
+  color:white;
+  display:grid;
+  place-items:center;
+  font-size:10px;
+}
+
+.video-btn:hover .play-icon{
+  background:white;
+  color:var(--coral);
+}
+
+/* MAKECODE BLOCKS */
+
+.mc-block{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:25px;
+  overflow:hidden;
+}
+
+.mc-block img{
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:48px;
+  object-fit:contain;
+}
+
+.block-option{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:70px;
+  padding:7px;
+}
+
+.block-option .mc-block img{
+  max-height:50px;
+}
+
+.block-area{
+  background:#f8f7ff;
+  border:1px solid #e1dcf2;
+  border-radius:12px;
+  padding:10px;
+  margin-top:12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  overflow:hidden;
+}
+
+.block-area .mc-block img{
+  max-height:58px;
+}
+
+.block-title{
+  color:var(--purple);
+  font-size:12px;
+  font-weight:800;
+}
+
+.mc-block.loading,
+.mc-block.error{
+  font-size:11px;
+  color:#777;
+  text-align:center;
+}
+
+/* MICRO:BIT */
+
+.board{
+  position:relative;
+  width:285px;
+  max-width:100%;
+  height:225px;
+  background:#273143;
+  border:6px solid #172030;
+  border-radius:27px 27px 11px 11px;
+  box-shadow:0 12px 22px #0002;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  transition:transform .3s ease;
+}
+
+.board:after{
+  content:"";
+  position:absolute;
+  bottom:-12px;
+  width:87%;
+  height:14px;
+  border-radius:4px;
+  background:repeating-linear-gradient(
+    90deg,#d9b65b 0 27px,#273143 27px 36px
+  );
+}
+
+.board-logo{
+  position:absolute;
+  top:8px;
+  color:#e7c35b;
+  font-size:24px;
+}
+
+.led-grid{
+  display:grid;
+  grid-template-columns:repeat(5,15px);
+  gap:7px;
+  background:#111721;
+  padding:15px;
+  border-radius:9px;
+}
+
+.led{
+  width:15px;
+  height:15px;
+  background:#4b4a54;
+  border-radius:50%;
+}
+
+.led.on{
+  background:#ff515b;
+  box-shadow:0 0 9px #ff515b;
+}
+
+.board.shaking{
+  animation:shake .5s ease;
+}
+
+@keyframes shake{
+  0%,100%{transform:rotate(0)}
+  20%{transform:rotate(-12deg)}
+  40%{transform:rotate(12deg)}
+  60%{transform:rotate(-9deg)}
+  80%{transform:rotate(7deg)}
+}
+
+/* DICE */
+
+.dice-face{
+  width:145px;
+  height:145px;
+  background:white;
+  border:5px solid var(--purple);
+  border-radius:24px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(3,1fr);
+  padding:18px;
+  gap:7px;
+  box-shadow:0 8px 18px #0001;
+}
+
+.dot{
+  width:19px;
+  height:19px;
+  border-radius:50%;
+  background:var(--purple);
+  place-self:center;
+  opacity:0;
+}
+
+.dot.show{opacity:1}
+
+.dice-face.rolling{
+  animation:diceRoll .45s ease;
+}
+
+@keyframes diceRoll{
+  0%{transform:rotate(0) scale(1)}
+  40%{transform:rotate(15deg) scale(.9)}
+  80%{transform:rotate(-10deg) scale(1.05)}
+  100%{transform:rotate(0) scale(1)}
+}
+
+/* ROCK PAPER SCISSORS */
+
+.rps-result{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  min-height:120px;
+}
+
+.rps-result span{
+  font-size:65px;
+  transition:transform .2s;
+}
+
+.rps-result.playing span{
+  animation:rpsBounce .25s ease infinite alternate;
+}
+
+@keyframes rpsBounce{
+  to{transform:translateY(-14px) rotate(10deg)}
+}
+
+/* STEP COUNTER */
+
+.step-count{
+  font-size:76px;
+  font-weight:800;
+  color:var(--purple);
+  line-height:1;
+}
+
+.walker{
+  font-size:66px;
+}
+
+.walker.walk{
+  animation:walk .4s ease;
+}
+
+@keyframes walk{
+  0%,100%{transform:translateY(0) rotate(0)}
+  40%{transform:translateY(-13px) rotate(-8deg)}
+  70%{transform:translateY(0) rotate(7deg)}
+}
+
+/* SOUND COMPASS */
+
+.compass{
+  position:relative;
+  width:270px;
+  height:270px;
+  max-width:100%;
+  border:6px solid var(--purple);
+  border-radius:50%;
+  background:radial-gradient(
+    circle,#fff 20%,#f0edff 100%
+  );
+  box-shadow:0 8px 22px #0001;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+
+.compass:before{
+  content:"";
+  position:absolute;
+  inset:31px;
+  border:1px dashed #c9c0ed;
+  border-radius:50%;
+}
+
+.direction{
+  position:absolute;
+  font-weight:800;
+  font-size:17px;
+  color:var(--purple);
+  z-index:2;
+}
+
+.north{
+  top:6px;
+  left:50%;
+  transform:translateX(-50%);
+  color:var(--coral);
+}
+
+.south{
+  bottom:6px;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.east{
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+}
+
+.west{
+  left:10px;
+  top:50%;
+  transform:translateY(-50%);
+}
+
+.north-marker{
+  position:absolute;
+  top:34px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0;
+  height:0;
+  border-left:8px solid transparent;
+  border-right:8px solid transparent;
+  border-bottom:16px solid var(--coral);
+}
+
+.compass-board{
+  position:relative;
+  width:145px;
+  height:112px;
+  background:#273143;
+  border:4px solid #172030;
+  border-radius:14px 14px 7px 7px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 6px 14px #0002;
+  transition:transform .3s ease;
+  transform:rotate(90deg);
+  z-index:1;
+}
+
+.compass-board:before{
+  content:"";
+  position:absolute;
+  top:-17px;
+  left:50%;
+  transform:translateX(-50%);
+  border-left:9px solid transparent;
+  border-right:9px solid transparent;
+  border-bottom:13px solid var(--purple);
+}
+
+.compass-board:after{
+  content:"";
+  position:absolute;
+  bottom:-6px;
+  width:85%;
+  height:10px;
+  border-radius:3px;
+  background:repeating-linear-gradient(
+    90deg,#d9b65b 0 17px,#273143 17px 24px
+  );
+}
+
+.compass-board .led-grid{
+  grid-template-columns:repeat(5,8px);
+  gap:4px;
+  padding:8px;
+  border-radius:5px;
+}
+
+.compass-board .led{
+  width:8px;
+  height:8px;
+}
+
+.mini-button{
+  position:absolute;
+  top:43px;
+  width:20px;
+  height:20px;
+  border:3px solid #777;
+  border-radius:5px;
+  background:#d2d2d2;
+  color:#333;
+  font-size:9px;
+  font-weight:800;
+  display:grid;
+  place-items:center;
+}
+
+.mini-a{left:7px}
+.mini-b{right:7px}
+
+.heading-control{
+  width:100%;
+  max-width:300px;
+  text-align:center;
+}
+
+.heading-control input{
+  width:100%;
+  accent-color:var(--purple);
+  cursor:pointer;
+}
+
+.heading-labels{
+  display:flex;
+  justify-content:space-between;
+  font-size:10px;
+  font-weight:700;
+  color:var(--purple);
+}
+
+.direction-buttons .btn{
+  padding:8px 12px;
+  font-size:11px;
+}
+
+.direction-buttons .selected{
+  background:var(--yellow);
+  color:var(--ink);
+}
+
+.north-found{
+  color:var(--green)!important;
+}
+
+.sound-feedback{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  background:var(--ghost);
+  border-radius:10px;
+  padding:7px 13px;
+  min-height:42px;
+}
+
+.sound-indicator{
+  font-size:12px;
+  font-weight:700;
+  color:#777;
+}
+
+.sound-indicator.active{
+  color:var(--green);
+}
+
+.sound-bars{
+  display:flex;
+  gap:4px;
+  align-items:center;
+  justify-content:center;
+  height:30px;
+}
+
+.sound-bars span{
+  width:5px;
+  height:7px;
+  background:#bcb5d6;
+  border-radius:6px;
+}
+
+.sound-bars.playing span{
+  background:var(--green);
+  animation:sound .35s ease-in-out infinite alternate;
+}
+
+.sound-bars.playing span:nth-child(2){
+  animation-delay:.12s;
+}
+
+.sound-bars.playing span:nth-child(3){
+  animation-delay:.22s;
+}
+
+.sound-bars.playing span:nth-child(4){
+  animation-delay:.08s;
+}
+
+.sound-bars.playing span:nth-child(5){
+  animation-delay:.17s;
+}
+
+@keyframes sound{
+  to{height:25px}
+}
+
+/* FOOTER */
+
+footer{
+  margin:0 14px 12px;
+  background:white;
+  border:1px solid var(--pale);
+  border-radius:14px;
+  padding:10px 16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+footer button{
+  background:var(--purple);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:10px 17px;
+  font:700 12px Poppins;
+  cursor:pointer;
+}
+
+footer button:disabled{opacity:.3}
+
+#counter{
+  font-size:12px;
+  font-weight:800;
+}
+
+@media(max-width:750px){
+  main{
+    align-items:flex-start;
+    padding:12px;
+  }
+
+  .grid,.options{
+    grid-template-columns:1fr;
+  }
+
+  .panel{padding:16px}
+  header strong{font-size:13px}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <span class="logo">ALPHAGEN LEARNING</span>
+    <strong>Micro:bit</strong>
+  </div>
+
+  <span style="font-size:12px;font-weight:700">
+    Motion & Direction
+  </span>
+</header>
+
+<main>
+
+<!-- SLIDE 1 -->
+
+<section class="slide active">
+
+  <div class="tag">
+    Micro:bit · Motion & Directions
+  </div>
+
+  <h1>
+    Motion Sensors<br>
+    <span style="color:var(--purple)">
+      & Directions
+    </span>
+  </h1>
+
+  <div class="panel center"
+       style="max-width:730px;margin:auto">
+
+    <div style="font-size:53px">
+      🎲 ✊ 📐 👣 🧭
+    </div>
+
+    <button class="btn yellow" onclick="nextSlide()">
+      Let's Explore →
+    </button>
+
+  </div>
+
+</section>
+
+<!-- SLIDE 2: REVISION -->
+
+<section class="slide">
+
+  <div class="tag">Quick Revision</div>
+
+  <h2>What Do You Remember?</h2>
+
+  <div class="panel"
+       style="max-width:790px;margin:auto">
+
+    <div class="brain">
+
+      <p>1. Which part detects movement?</p>
+
+      <div class="options">
+
+        <button class="option"
+                onclick="choose(this,true)">
+          Accelerometer
+        </button>
+
+        <button class="option"
+                onclick="choose(this,false)">
+          LED Display
+        </button>
+
+      </div>
+
+      <div class="feedback"></div>
+
+    </div>
+
+    <div class="brain">
+
+      <p>2. Which event detects shaking?</p>
+
+      <div class="options">
+
+        <button class="option block-option"
+                onclick="choose(this,false)">
+
+          <div class="mc-block"
+            data-code="input.onButtonPressed(Button.A, function () {})">
+          </div>
+
+        </button>
+
+        <button class="option block-option"
+                onclick="choose(this,true)">
+
+          <div class="mc-block"
+            data-code="input.onGesture(Gesture.Shake, function () {})">
+          </div>
+
+        </button>
+
+      </div>
+
+      <div class="feedback"></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SLIDE 3: DICE -->
+
+<section class="slide">
+
+  <div class="tag">Project 1 · Dice</div>
+
+  <h2>Shake to Roll the Dice 🎲</h2>
+
+  <div class="grid">
+
+    <div class="panel center">
+
+      <h3>Expected Output</h3>
+
+      <div class="dice-face" id="diceFace">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+      <button class="btn" onclick="rollDice()">
+        Shake Micro:bit
+      </button>
+
+      <div class="status" id="diceStatus">
+        Ready to Roll!
+      </div>
+
+      <a class="video-btn"
+         href="https://www.youtube.com/watch?v=D2VKfi2rvPU"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <span class="play-icon">▶</span>
+        Watch Real Output
+
+      </a>
+
+    </div>
+
+    <div class="panel">
+
+      <h3>Brainstorm Before Coding</h3>
+
+      <div class="discussion">
+        <span class="number">1</span>
+        <span>
+          How will the micro:bit know when we shake it?
+        </span>
+      </div>
+
+      <div class="discussion">
+        <span class="number">2</span>
+        <span>
+          How can it choose a number from 1 to 6?
+        </span>
+      </div>
+
+      <div class="discussion">
+        <span class="number">3</span>
+        <span>
+          Which block will display the number?
+        </span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <label class="done">
+    <input type="checkbox" onchange="markDone(this)">
+    Dice Done
+  </label>
+
+</section>
+
+<!-- SLIDE 4: DICE CHECK -->
+
+<section class="slide">
+
+  <div class="tag">
+    Project 1 · Check Your Logic
+  </div>
+
+  <h2>Let's Roll!</h2>
+
+  <div class="panel"
+       style="max-width:790px;margin:auto">
+
+    <div class="brain">
+
+      <p>1. Which block chooses a random dice number?</p>
+
+      <div class="options">
+
+        <button class="option block-option"
+                onclick="choose(this,true)">
+
+          <div class="mc-block"
+            data-code="Math.randomRange(1, 6)">
+          </div>
+
+        </button>
+
+        <button class="option block-option"
+                onclick="choose(this,false)">
+
+          <div class="mc-block"
+            data-code="basic.showNumber(6)">
+          </div>
+
+        </button>
+
+      </div>
+
+      <div class="feedback"></div>
+
+    </div>
+
+    <div class="brain">
+
+      <p>2. Which block displays a number?</p>
+
+      <div class="options">
+
+        <button class="option block-option"
+                onclick="choose(this,false)">
+
+          <div class="mc-block"
+            data-code="basic.pause(100)">
+          </div>
+
+        </button>
+
+        <button class="option block-option"
+                onclick="choose(this,true)">
+
+          <div class="mc-block"
+            data-code="basic.showNumber(3)">
+          </div>
+
+        </button>
+
+      </div>
+
+      <div class="feedback"></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SLIDE 5: ROCK PAPER SCISSORS -->
+
+<section class="slide">
+
+  <div class="tag">
+    Project 2 · Rock Paper Scissors
+  </div>
+
+  <h2>Shake & Choose! ✊ ✋ ✌️</h2>
+
+  <div class="grid">
+
+    <div class="panel center">
+
+      <h3>Expected Output</h3>
+
+      <div class="rps-result" id="rpsResult">
+        <span id="rpsEmoji">✊</span>
+      </div>
+
+      <button class="btn" onclick="playRPS()">
+        Shake Micro:bit
+      </button>
+
+      <div class="status" id="rpsStatus">
+        Ready!
+      </div>
+
+      <p class="note">
+        Rock · Paper · Scissors
+      </p>
+
+      <a class="video-btn"
+         href="https://www.youtube.com/watch?v=3nad1iFfJ8A"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <span class="play-icon">▶</span>
+        Watch Real Output
+
+      </a>
+
+    </div>
+
+    <div class="panel">
+
+      <h3>Brainstorm Before Coding</h3>
+
+      <div class="discussion">
+        <span class="number">1</span>
+        <span>
+          How many possible choices are there?
+        </span>
+      </div>
+
+      <div class="discussion">
+        <span class="number">2</span>
+        <span>
+          How can we randomly choose Rock, Paper, or Scissors?
+        </span>
+      </div>
+
+      <div class="discussion">
+        <span class="number">3</span>
+        <span>
+          How will each number display a different symbol?
+        </span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <label class="done">
+    <input type="checkbox" onchange="markDone(this)">
+    Rock Paper Scissors Done
+  </label>
+
+</section>
+
+<!-- SLIDE 6: RPS LOGIC -->
+
+<section class="slide">
+
+  <div class="tag">
+    Project 2 · Check Your Logic
+  </div>
+
+  <h2>Choose the Correct Logic</h2>
+
+  <div class="panel"
+       style="max-width:790px;margin:auto">
+
+    <div class="brain">
+
+      <p>1. What range should we use for three choices?</p>
+
+      <div class="options">
+
+        <button class="option block-option"
+                onclick="choose(this,false)">
+
+          <div class="mc-block"
+            data-code="Math.randomRange(1, 6)">
+          </div>
+
+        </button>
+
+        <button class="option block-option"
+                onclick="choose(this,true)">
+
+          <div class="mc-block"
+            data-code="Math.randomRange(1, 3)">
+          </div>
+
+        </button>
+
+      </div>
+
+      <div class="feedback"></div>
+
+    </div>
+
+    <div class="brain">
+
+      <p>
+        2. Rock = 1, Paper = 2, Scissors = 3.
+        The random number is 2. What should appear?
+      </p>
+
+      <div class="options">
+
+        <button class="option"
+                onclick="choose(this,true)">
+          Paper ✋
+        </button>
+
+        <button class="option"
+                onclick="choose(this,false)">
+          Rock ✊
+        </button>
+
+      </div>
+
+      <div class="feedback"></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SLIDE 7: TILT EXPLORATION -->
+
+<section class="slide">
+
+  <div class="tag">
+    Explore · Accelerometer
+  </div>
+
+  <h2>What Happens When We Tilt?</h2>
+
+  <div class="grid">
+
+    <div class="panel center">
+
+      <div class="board" id="tiltBoard">
+
+        <span class="board-logo">◆</span>
+
+        <div class="led-grid" id="tiltLED"></div>
+
+      </div>
+
+      <div class="actions" style="margin-top:12px">
+
+        <button class="btn" onclick="exploreTilt(-1)">
+          ← Left
+        </button>
+
+        <button class="btn yellow" onclick="exploreTilt(0)">
+          Level
+        </button>
+
+        <button class="btn" onclick="exploreTilt(1)">
+          Right →
+        </button>
+
+      </div>
+
+      <div class="status" id="tiltStatus">
+        Level
+      </div>
+
+      <a class="video-btn"
+         href="https://www.youtube.com/watch?v=Pu9624VvVQ8"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <span class="play-icon">▶</span>
+        Watch Real Output
+
+      </a>
+
+    </div>
+
+    <div class="panel">
+
+      <h3>Think About It</h3>
+
+      <div class="discussion">
+
+        <span class="number">1</span>
+
+        <span>
+          Which sensor detects the tilt?
+        </span>
+
+      </div>
+
+      <div class="discussion">
+
+        <span class="number">2</span>
+
+        <span>
+          What should happen when the micro:bit is level?
+        </span>
+
+      </div>
+
+      <div class="block-area">
+
+        <strong class="block-title">
+          NEW MAKECODE BLOCK · ROTATION
+        </strong>
+
+        <div class="mc-block"
+          data-code="input.rotation(Rotation.Roll)">
+        </div>
+
+        <p class="note">
+          Reads the left or right tilt in degrees.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SLIDE 8: STEP COUNTER -->
+
+<section class="slide">
+
+  <div class="tag">
+    Project 3 · Step Counter
+  </div>
+
+  <h2>Every Step Counts!</h2>
+
+  <div class="grid">
+
+    <div class="panel center">
+
+      <h3>Expected Output</h3>
+
+      <span class="walker" id="walker">🚶</span>
+
+      <div class="step-count" id="stepCount">
+        0
+      </div>
+
+      <p class="note">STEPS</p>
+
+      <div class="actions">
+
+        <button class="btn" onclick="takeStep()">
+          Take a Step +1
+        </button>
+
+        <button class="btn yellow" onclick="resetSteps()">
+          Reset
+        </button>
+
+      </div>
+
+      <div class="status" id="stepStatus">
+        Ready!
+      </div>
+
+      <a class="video-btn"
+         href="https://www.youtube.com/watch?v=uAWc5a3PO7k"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <span class="play-icon">▶</span>
+        Watch Real Output
+
+      </a>
+
+    </div>
+
+    <div class="panel">
+
+      <h3>Brainstorm Before Coding</h3>
+
+      <div class="discussion">
+        <span class="number">1</span>
+        <span>Which sensor detects movement?</span>
+      </div>
+
+      <div class="discussion">
+        <span class="number">2</span>
+        <span>
+          What should happen after each detected step?
+        </span>
+      </div>
+
+      <div class="discussion">
+        <span class="number">3</span>
+        <span>How can we reset the count?</span>
+      </div>
+
+      <div class="brain">
+
+        <p>Which block increases the step count?</p>
+
+        <div class="options">
+
+          <button class="option block-option"
+                  onclick="choose(this,false)">
+
+            <div class="mc-block"
+              data-code="let steps = 0">
+            </div>
+
+          </button>
+
+          <button class="option block-option"
+                  onclick="choose(this,true)">
+
+            <div class="mc-block"
+              data-code="let steps = 0; steps += 1">
+            </div>
+
+          </button>
+
+        </div>
+
+        <div class="feedback"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <label class="done">
+    <input type="checkbox" onchange="markDone(this)">
+    Step Counter Done
+  </label>
+
+</section>
+
+<!-- SLIDE 9: SOUND COMPASS -->
+
+<section class="slide" id="compassSlide">
+
+  <div class="tag">
+    Project 4 · Sound Compass
+  </div>
+
+  <h2>Can You Find North?</h2>
+
+  <div class="grid">
+
+    <div class="panel center">
+
+      <h3>Expected Output</h3>
+
+      <div class="compass">
+
+        <span class="direction north">N</span>
+        <span class="direction east">E</span>
+        <span class="direction south">S</span>
+        <span class="direction west">W</span>
+
+        <div class="north-marker"></div>
+
+        <div class="compass-board"
+             id="compassBoard">
+
+          <div class="mini-button mini-a">A</div>
+
+          <div class="led-grid"
+               id="compassLED"></div>
+
+          <div class="mini-button mini-b">B</div>
+
+        </div>
+
+      </div>
+
+      <div class="heading-control">
+
+        <p class="note">
+          Rotate the micro:bit
+        </p>
+
+        <input type="range"
+               id="compassSlider"
+               min="0"
+               max="359"
+               value="90"
+               aria-label="Rotate micro:bit"
+               oninput="updateCompass(this.value)">
+
+        <div class="heading-labels">
+          <span>0°</span>
+          <span>90°</span>
+          <span>180°</span>
+          <span>270°</span>
+          <span>359°</span>
+        </div>
+
+      </div>
+
+      <div class="actions direction-buttons">
+
+        <button class="btn"
+                data-heading="0"
+                onclick="updateCompass(0)">
+          North
+        </button>
+
+        <button class="btn"
+                data-heading="90"
+                onclick="updateCompass(90)">
+          East
+        </button>
+
+        <button class="btn"
+                data-heading="180"
+                onclick="updateCompass(180)">
+          South
+        </button>
+
+        <button class="btn"
+                data-heading="270"
+                onclick="updateCompass(270)">
+          West
+        </button>
+
+      </div>
+
+      <div class="status" id="directionStatus">
+        East · 90°
+      </div>
+
+      <div class="sound-feedback">
+
+        <div class="sound-bars" id="soundBars">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <span class="sound-indicator"
+              id="soundStatus">
+          🔇 No Sound
+        </span>
+
+      </div>
+
+      <a class="video-btn"
+         href="https://www.youtube.com/watch?v=Sc3ksMHcHb8"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <span class="play-icon">▶</span>
+        Watch Real Output
+
+      </a>
+
+    </div>
+
+    <div class="panel">
+
+      <h3>Brainstorm Before Coding</h3>
+
+      <div class="discussion">
+
+        <span class="number">1</span>
+
+        <span>
+          Which sensor helps us find North?
+        </span>
+
+      </div>
+
+      <div class="discussion">
+
+        <span class="number">2</span>
+
+        <span>
+          What should appear when we face North?
+        </span>
+
+      </div>
+
+      <div class="discussion">
+
+        <span class="number">3</span>
+
+        <span>
+          What should happen when we turn away from North?
+        </span>
+
+      </div>
+
+      <div class="block-area">
+
+        <strong class="block-title">
+          NEW MAKECODE BLOCK · COMPASS HEADING
+        </strong>
+
+        <div class="mc-block"
+          data-code="input.compassHeading()">
+        </div>
+
+        <p class="note">
+          Reads the direction from 0° to 359°.
+        </p>
+
+      </div>
+
+      <div class="brain">
+
+        <p>Which heading represents North?</p>
+
+        <div class="options">
+
+          <button class="option"
+                  onclick="choose(this,true)">
+            0°
+          </button>
+
+          <button class="option"
+                  onclick="choose(this,false)">
+            90°
+          </button>
+
+        </div>
+
+        <div class="feedback"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <label class="done">
+    <input type="checkbox" onchange="markDone(this)">
+    Sound Compass Done
+  </label>
+
+</section>
+
+<!-- SLIDE 10: FINAL QUIZ -->
+
+<section class="slide">
+
+  <div class="tag">Final Challenge</div>
+
+  <h2>Mission Complete?</h2>
+
+  <div class="panel"
+       style="max-width:790px;margin:auto">
+
+    <p class="note" id="quizProgress"></p>
+
+    <h3 id="quizQuestion"
+        style="color:var(--ink);font-size:18px">
+    </h3>
+
+    <div class="options" id="quizOptions"></div>
+
+    <div class="feedback" id="quizFeedback"></div>
+
+    <div class="actions" style="margin-top:16px">
+
+      <button class="btn"
+              id="quizNext"
+              onclick="nextQuestion()"
+              disabled>
+        Next →
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+
+  <button id="prevBtn" onclick="prevSlide()">
+    ← Previous
+  </button>
+
+  <span id="counter">1 / 10</span>
+
+  <button id="nextBtn" onclick="nextSlide()">
+    Next →
+  </button>
+
+</footer>
+
+<script>
+
+/* =========================
+   MAKECODE RENDERER
+========================= */
+
+const MAKECODE_ORIGIN =
+  "https://makecode.microbit.org";
+
+let rendererReady = false;
+let rendererFrame = null;
+let renderId = 0;
+
+const pending = new Map();
+const renderQueue = [];
+const blockCache = new Map();
+
+function initRenderer(){
+
+  rendererFrame = document.createElement("iframe");
+
+  rendererFrame.src =
+    MAKECODE_ORIGIN + "/--docs?render=1&lang=en";
+
+  rendererFrame.title = "MakeCode renderer";
+
+  rendererFrame.style.cssText =
+    "position:absolute;left:-10000px;top:0;" +
+    "width:1px;height:1px;border:0";
+
+  document.body.appendChild(rendererFrame);
+
+}
+
+function renderBlock(element){
+
+  if(element.dataset.requested === "true") return;
+
+  const code = element.dataset.code;
+
+  if(!code) return;
+
+  element.dataset.requested = "true";
+
+  if(blockCache.has(code)){
+
+    showBlock(element,blockCache.get(code));
+
+    return;
+
+  }
+
+  element.classList.add("loading");
+
+  element.textContent = "Loading block...";
+
+  const id = "mc-" + (++renderId);
+
+  pending.set(id,{element,code});
+
+  renderQueue.push(id);
+
+  flushQueue();
+
+}
+
+function flushQueue(){
+
+  if(!rendererReady || !rendererFrame) return;
+
+  while(renderQueue.length){
+
+    const id = renderQueue.shift();
+
+    const item = pending.get(id);
+
+    if(!item) continue;
+
+    rendererFrame.contentWindow.postMessage({
+
+      type:"renderblocks",
+      id,
+      code:item.code,
+      options:{snippetMode:true}
+
+    },MAKECODE_ORIGIN);
+
+  }
+
+}
+
+function showBlock(element,uri){
+
+  element.classList.remove("loading","error");
+
+  element.textContent = "";
+
+  const img = document.createElement("img");
+
+  img.src = uri;
+  img.alt = "MakeCode block";
+
+  element.appendChild(img);
+
+}
+
+window.addEventListener("message",event=>{
+
+  if(event.origin !== MAKECODE_ORIGIN) return;
+
+  if(!rendererFrame ||
+     event.source !== rendererFrame.contentWindow) return;
+
+  const msg = event.data;
+
+  if(!msg || msg.source !== "makecode") return;
+
+  if(msg.type === "renderready"){
+
+    rendererReady = true;
+
+    flushQueue();
+
+    return;
+
+  }
+
+  if(msg.type === "renderblocks"){
+
+    const item = pending.get(msg.id);
+
+    if(!item) return;
+
+    pending.delete(msg.id);
+
+    let uri = msg.uri;
+
+    if(!uri && typeof msg.svg === "string"){
+
+      uri = "data:image/svg+xml;charset=utf-8," +
+        encodeURIComponent(msg.svg);
+
+    }
+
+    if(uri){
+
+      blockCache.set(item.code,uri);
+
+      showBlock(item.element,uri);
+
+    }else{
+
+      item.element.classList.remove("loading");
+
+      item.element.classList.add("error");
+
+      item.element.textContent = "Block unavailable";
+
+    }
+
+  }
+
+});
+
+function renderBlocksIn(root){
+
+  root.querySelectorAll(".mc-block[data-code]")
+    .forEach(renderBlock);
+
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+const slides = [
+  ...document.querySelectorAll(".slide")
+];
+
+let current = 0;
+let quizStarted = false;
+
+function updateSlide(){
+
+  stopCompassSound();
+
+  slides.forEach((slide,i)=>{
+
+    slide.classList.toggle("active",i === current);
+
+  });
+
+  document.getElementById("counter").textContent =
+    `${current+1} / ${slides.length}`;
+
+  document.getElementById("prevBtn").disabled =
+    current === 0;
+
+  document.getElementById("nextBtn").disabled =
+    current === slides.length-1;
+
+  if(current === slides.length-1 && !quizStarted){
+
+    quizStarted = true;
+
+    renderQuiz();
+
+  }
+
+  if(slides[current].id === "compassSlide"){
+
+    updateCompass(currentHeading,false);
+
+  }
+
+  renderBlocksIn(slides[current]);
+
+  window.scrollTo(0,0);
+
+}
+
+function nextSlide(){
+
+  if(current < slides.length-1){
+
+    current++;
+
+    updateSlide();
+
+  }
+
+}
+
+function prevSlide(){
+
+  if(current > 0){
+
+    current--;
+
+    updateSlide();
+
+  }
+
+}
+
+/* =========================
+   CONFETTI & ANSWERS
+========================= */
+
+function celebrate(){
+
+  if(typeof confetti === "function"){
+
+    confetti({
+
+      particleCount:110,
+      spread:75,
+      origin:{y:.65}
+
+    });
+
+  }
+
+}
+
+function markDone(box){
+
+  if(box.checked) celebrate();
+
+}
+
+function choose(btn,correct){
+
+  const group = btn.closest(".brain");
+
+  if(group.dataset.answered) return;
+
+  group.dataset.answered = "true";
+
+  const buttons = [
+    ...group.querySelectorAll(".option")
+  ];
+
+  buttons.forEach(b=>b.disabled = true);
+
+  btn.classList.add(correct ? "correct" : "wrong");
+
+  if(!correct){
+
+    const answer = buttons.find(b=>
+
+      b.getAttribute("onclick")?.includes("true")
+
+    );
+
+    if(answer) answer.classList.add("correct");
+
+  }
+
+  group.querySelector(".feedback").textContent =
+    correct
+      ? "Correct!"
+      : "The correct answer is highlighted.";
+
+  if(correct) celebrate();
+
+}
+
+/* =========================
+   LED DISPLAY
+========================= */
+
+const patterns = {
+
+  blank:[
+    "00000",
+    "00000",
+    "00000",
+    "00000",
+    "00000"
+  ],
+
+  left:[
+    "00100",
+    "01000",
+    "11111",
+    "01000",
+    "00100"
+  ],
+
+  right:[
+    "00100",
+    "00010",
+    "11111",
+    "00010",
+    "00100"
+  ],
+
+  level:[
+    "00000",
+    "00000",
+    "11111",
+    "00000",
+    "00000"
+  ],
+
+  north:[
+    "10001",
+    "11001",
+    "10101",
+    "10011",
+    "10001"
+  ]
+
+};
+
+function drawLED(id,pattern){
+
+  const grid = document.getElementById(id);
+
+  if(!grid) return;
+
+  const rows = patterns[pattern] || patterns.blank;
+
+  grid.innerHTML = rows.join("").split("")
+
+    .map(v=>
+
+      `<div class="led${v === "1" ? " on" : ""}"></div>`
+
+    ).join("");
+
+}
+
+/* =========================
+   DICE
+========================= */
+
+let diceBusy = false;
+
+const dicePositions = {
+
+  1:[4],
+  2:[0,8],
+  3:[0,4,8],
+  4:[0,2,6,8],
+  5:[0,2,4,6,8],
+  6:[0,2,3,5,6,8]
+
+};
+
+function showDice(value){
+
+  const dots =
+    document.querySelectorAll("#diceFace .dot");
+
+  dots.forEach((dot,i)=>{
+
+    dot.classList.toggle(
+
+      "show",
+      dicePositions[value].includes(i)
+
+    );
+
+  });
+
+}
+
+function rollDice(){
+
+  if(diceBusy) return;
+
+  diceBusy = true;
+
+  const face = document.getElementById("diceFace");
+
+  const status = document.getElementById("diceStatus");
+
+  face.classList.add("rolling");
+
+  status.textContent = "Rolling...";
+
+  let ticks = 0;
+
+  const timer = setInterval(()=>{
+
+    showDice(Math.floor(Math.random()*6)+1);
+
+    ticks++;
+
+    if(ticks >= 8){
+
+      clearInterval(timer);
+
+      const result =
+        Math.floor(Math.random()*6)+1;
+
+      showDice(result);
+
+      status.textContent = "You rolled " + result;
+
+      face.classList.remove("rolling");
+
+      diceBusy = false;
+
+    }
+
+  },90);
+
+}
+
+/* =========================
+   ROCK PAPER SCISSORS
+========================= */
+
+let rpsBusy = false;
+
+const rpsChoices = [
+
+  {name:"Rock",emoji:"✊"},
+  {name:"Paper",emoji:"✋"},
+  {name:"Scissors",emoji:"✌️"}
+
+];
+
+function playRPS(){
+
+  if(rpsBusy) return;
+
+  rpsBusy = true;
+
+  const result =
+    document.getElementById("rpsResult");
+
+  const emoji =
+    document.getElementById("rpsEmoji");
+
+  const status =
+    document.getElementById("rpsStatus");
+
+  result.classList.add("playing");
+
+  status.textContent = "Choosing...";
+
+  let ticks = 0;
+
+  const timer = setInterval(()=>{
+
+    emoji.textContent =
+      rpsChoices[Math.floor(Math.random()*3)].emoji;
+
+    ticks++;
+
+    if(ticks >= 10){
+
+      clearInterval(timer);
+
+      const choice =
+        rpsChoices[Math.floor(Math.random()*3)];
+
+      emoji.textContent = choice.emoji;
+
+      status.textContent = choice.name;
+
+      result.classList.remove("playing");
+
+      rpsBusy = false;
+
+    }
+
+  },100);
+
+}
+
+/* =========================
+   TILT EXPLORATION
+========================= */
+
+function exploreTilt(n){
+
+  document.getElementById("tiltBoard")
+    .style.transform = `rotate(${n*17}deg)`;
+
+  drawLED(
+
+    "tiltLED",
+    n < 0 ? "left" : n > 0 ? "right" : "level"
+
+  );
+
+  document.getElementById("tiltStatus").textContent =
+
+    n < 0
+      ? "Tilted Left"
+      : n > 0
+        ? "Tilted Right"
+        : "Level";
+
+}
+
+/* =========================
+   STEP COUNTER
+========================= */
+
+let steps = 0;
+
+function takeStep(){
+
+  steps++;
+
+  document.getElementById("stepCount").textContent =
+    steps;
+
+  const walker = document.getElementById("walker");
+
+  walker.classList.remove("walk");
+
+  void walker.offsetWidth;
+
+  walker.classList.add("walk");
+
+  document.getElementById("stepStatus").textContent =
+
+    steps >= 10
+      ? "10 Steps Reached! 🎉"
+      : "Keep Moving!";
+
+  if(steps === 10) celebrate();
+
+}
+
+function resetSteps(){
+
+  steps = 0;
+
+  document.getElementById("stepCount").textContent =
+    "0";
+
+  document.getElementById("stepStatus").textContent =
+    "Ready!";
+
+}
+
+/* =========================
+   SOUND COMPASS
+========================= */
+
+let currentHeading = 90;
+let boardRotation = 90;
+
+let audioContext = null;
+let compassOscillator = null;
+let compassGain = null;
+let compassTimer = null;
+
+let soundGeneration = 0;
+
+/* North is close to 0 or 360 degrees. */
+
+function isFacingNorth(angle){
+
+  return angle < 5 || angle > 355;
+
+}
+
+function directionName(angle){
+
+  if(angle >= 337.5 || angle < 22.5)
+    return "North";
+
+  if(angle < 67.5)
+    return "North East";
+
+  if(angle < 112.5)
+    return "East";
+
+  if(angle < 157.5)
+    return "South East";
+
+  if(angle < 202.5)
+    return "South";
+
+  if(angle < 247.5)
+    return "South West";
+
+  if(angle < 292.5)
+    return "West";
+
+  return "North West";
+
+}
+
+/* Stop sound immediately */
+
+function stopCompassSound(){
+
+  soundGeneration++;
+
+  clearTimeout(compassTimer);
+
+  compassTimer = null;
+
+  if(compassOscillator){
+
+    try{
+
+      compassOscillator.stop();
+
+    }catch(error){}
+
+    try{
+
+      compassOscillator.disconnect();
+
+    }catch(error){}
+
+    compassOscillator = null;
+
+  }
+
+  if(compassGain){
+
+    try{
+
+      compassGain.disconnect();
+
+    }catch(error){}
+
+    compassGain = null;
+
+  }
+
+  const bars = document.getElementById("soundBars");
+
+  if(bars) bars.classList.remove("playing");
+
+}
+
+/* Play repeated beeps only while facing North */
+
+function beepNorth(generation){
+
+  if(generation !== soundGeneration) return;
+
+  const compassSlide =
+    document.getElementById("compassSlide");
+
+  if(!compassSlide.classList.contains("active") ||
+     !isFacingNorth(currentHeading) ||
+     document.hidden){
+
+    stopCompassSound();
+
+    return;
+
+  }
+
+  if(!audioContext ||
+     audioContext.state !== "running"){
+
+    stopCompassSound();
+
+    return;
+
+  }
+
+  try{
+
+    const oscillator =
+      audioContext.createOscillator();
+
+    const gain =
+      audioContext.createGain();
+
+    compassOscillator = oscillator;
+
+    compassGain = gain;
+
+    oscillator.type = "sine";
+
+    oscillator.frequency.value = 261.63;
+
+    const now = audioContext.currentTime;
+
+    gain.gain.setValueAtTime(.001,now);
+
+    gain.gain.exponentialRampToValueAtTime(
+      .08,now+.02
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      .001,now+.18
+    );
+
+    oscillator.connect(gain);
+
+    gain.connect(audioContext.destination);
+
+    oscillator.onended = function(){
+
+      oscillator.disconnect();
+
+      gain.disconnect();
+
+      if(compassOscillator === oscillator){
+
+        compassOscillator = null;
+
+        compassGain = null;
+
+      }
+
+    };
+
+    oscillator.start(now);
+
+    oscillator.stop(now+.2);
+
+    compassTimer = setTimeout(()=>{
+
+      beepNorth(generation);
+
+    },700);
+
+  }catch(error){
+
+    stopCompassSound();
+
+    console.warn("Audio unavailable",error);
+
+  }
+
+}
+
+async function startCompassSound(){
+
+  if(compassTimer !== null) return;
+
+  const generation = ++soundGeneration;
+
+  try{
+
+    const AudioClass =
+      window.AudioContext ||
+      window.webkitAudioContext;
+
+    if(!AudioClass){
+
+      document.getElementById("soundStatus")
+        .textContent = "North found · Audio unavailable";
+
+      return;
+
+    }
+
+    if(!audioContext){
+
+      audioContext = new AudioClass();
+
+    }
+
+    if(audioContext.state === "suspended"){
+
+      await audioContext.resume();
+
+    }
+
+    if(generation !== soundGeneration) return;
+
+    if(!isFacingNorth(currentHeading)) return;
+
+    if(!document.getElementById("compassSlide")
+        .classList.contains("active")) return;
+
+    if(audioContext.state !== "running") return;
+
+    document.getElementById("soundBars")
+      .classList.add("playing");
+
+    document.getElementById("soundStatus")
+      .textContent = "🔊 Beeping — North Found!";
+
+    beepNorth(generation);
+
+  }catch(error){
+
+    document.getElementById("soundStatus")
+      .textContent = "North found · Audio unavailable";
+
+    console.warn("Audio unavailable",error);
+
+  }
+
+}
+
+/* Rotate the board, not the North marker */
+
+function updateCompass(value,allowAudio = true){
+
+  const angle = Number(value);
+
+  if(!Number.isFinite(angle)) return;
+
+  const normalized =
+    ((Math.round(angle)%360)+360)%360;
+
+  const difference =
+    ((normalized-currentHeading+540)%360)-180;
+
+  boardRotation += difference;
+
+  currentHeading = normalized;
+
+  const north = isFacingNorth(currentHeading);
+
+  document.getElementById("compassBoard")
+    .style.transform = `rotate(${boardRotation}deg)`;
+
+  document.getElementById("compassSlider").value =
+    currentHeading;
+
+  drawLED(
+
+    "compassLED",
+    north ? "north" : "blank"
+
+  );
+
+  const status =
+    document.getElementById("directionStatus");
+
+  const soundStatus =
+    document.getElementById("soundStatus");
+
+  status.textContent = north
+
+    ? `North Detected! · ${currentHeading}°`
+
+    : `${directionName(currentHeading)} · ${currentHeading}°`;
+
+  status.classList.toggle("north-found",north);
+
+  soundStatus.classList.toggle("active",north);
+
+  document.querySelectorAll("[data-heading]")
+    .forEach(button=>{
+
+      button.classList.toggle(
+
+        "selected",
+
+        Number(button.dataset.heading) ===
+          currentHeading
+
+      );
+
+    });
+
+  if(north){
+
+    if(compassTimer === null){
+
+      soundStatus.textContent =
+        "North Found!";
+
+      if(allowAudio){
+
+        startCompassSound();
+
+      }else{
+
+        soundStatus.textContent =
+          "Select North to hear the sound";
+
+      }
+
+    }
+
+  }else{
+
+    stopCompassSound();
+
+    soundStatus.textContent = "🔇 No Sound";
+
+  }
+
+}
+
+/* Stop sound when the user opens another tab */
+
+document.addEventListener("visibilitychange",()=>{
+
+  if(document.hidden){
+
+    stopCompassSound();
+
+    if(isFacingNorth(currentHeading)){
+
+      document.getElementById("soundStatus")
+        .textContent = "Select North to hear the sound";
+
+    }
+
+  }
+
+});
+
+window.addEventListener("pagehide",stopCompassSound);
+
+/* =========================
+   FINAL QUIZ
+========================= */
+
+const questions = [
+
+  {
+
+    q:"Your dice shows 4. You shake it again. What could happen?",
+
+    options:[
+
+      {text:"It could show any number from 1 to 6"},
+
+      {text:"It must show 5"}
+
+    ],
+
+    answer:0,
+
+    explanation:
+      "A random dice roll is independent of the previous roll."
+
+  },
+
+  {
+
+    q:"Rock is 1, Paper is 2, and Scissors is 3. The chosen number is 3. What should appear?",
+
+    options:[
+
+      {text:"Paper"},
+
+      {text:"Scissors"}
+
+    ],
+
+    answer:1,
+
+    explanation:
+      "The program should display Scissors when the chosen number is 3."
+
+  },
+
+  {
+
+    q:"The micro:bit is tilted left, but the screen shows a right arrow. What should you check?",
+
+    options:[
+
+      {text:"The tilt direction condition"},
+
+      {text:"The random number range"}
+
+    ],
+
+    answer:0,
+
+    explanation:
+      "Check whether the program correctly identifies left and right tilt."
+
+  },
+
+  {
+
+    q:"Your step counter increases by 2 for every detected step. Which change should you make?",
+
+    options:[
+
+      {code:"let steps = 0; steps += 2"},
+
+      {code:"let steps = 0; steps += 1"}
+
+    ],
+
+    answer:1,
+
+    explanation:
+      "The counter should increase by 1 for each detected step."
+
+  },
+
+  {
+
+    q:"Your Sound Compass is beeping. You turn the micro:bit towards East. What should happen?",
+
+    options:[
+
+      {text:"The sound stops and the display becomes blank"},
+
+      {text:"It continues beeping"}
+
+    ],
+
+    answer:0,
+
+    explanation:
+      "The Sound Compass displays N and beeps only when facing North."
+
+  }
+
+];
+
+let quizIndex = 0;
+
+let quizAnswered = false;
+
+function renderQuiz(){
+
+  quizAnswered = false;
+
+  const q = questions[quizIndex];
+
+  document.getElementById("quizProgress").textContent =
+
+    `Question ${quizIndex+1} of ${questions.length}`;
+
+  document.getElementById("quizQuestion").textContent =
+    q.q;
+
+  document.getElementById("quizFeedback").textContent =
+    "";
+
+  const area =
+    document.getElementById("quizOptions");
+
+  area.innerHTML = "";
+
+  q.options.forEach((option,i)=>{
+
+    const button =
+      document.createElement("button");
+
+    button.className = "option";
+
+    if(option.code){
+
+      button.classList.add("block-option");
+
+      const block =
+        document.createElement("div");
+
+      block.className = "mc-block";
+
+      block.dataset.code = option.code;
+
+      button.appendChild(block);
+
+    }else{
+
+      button.textContent = option.text;
+
+    }
+
+    button.onclick = ()=>answerQuiz(i);
+
+    area.appendChild(button);
+
+  });
+
+  renderBlocksIn(area);
+
+  const next =
+    document.getElementById("quizNext");
+
+  next.disabled = true;
+
+  next.textContent =
+
+    quizIndex === questions.length-1
+
+      ? "Finish Lesson 🎉"
+
+      : "Next →";
+
+}
+
+function answerQuiz(index){
+
+  if(quizAnswered) return;
+
+  quizAnswered = true;
+
+  const q = questions[quizIndex];
+
+  document.querySelectorAll("#quizOptions .option")
+
+    .forEach((button,i)=>{
+
+      button.disabled = true;
+
+      if(i === q.answer){
+
+        button.classList.add("correct");
+
+      }
+
+      if(i === index && index !== q.answer){
+
+        button.classList.add("wrong");
+
+      }
+
+    });
+
+  document.getElementById("quizFeedback").textContent =
+
+    (index === q.answer ? "Correct! " : "Not quite. ") +
+
+    q.explanation;
+
+  if(index === q.answer) celebrate();
+
+  document.getElementById("quizNext").disabled =
+    false;
+
+}
+
+function nextQuestion(){
+
+  if(!quizAnswered) return;
+
+  if(quizIndex < questions.length-1){
+
+    quizIndex++;
+
+    renderQuiz();
+
+  }else{
+
+    celebrate();
+
+    document.getElementById("quizFeedback").textContent =
+      "Day Complete! 🎉";
+
+    document.getElementById("quizNext").disabled =
+      true;
+
+  }
+
+}
+
+/* =========================
+   INITIALIZE
+========================= */
+
+drawLED("tiltLED","level");
+
+drawLED("compassLED","blank");
+
+showDice(1);
+
+updateCompass(90,false);
+
+initRenderer();
+
+updateSlide();
+
+</script>
+
+</body>
+</html>
